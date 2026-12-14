@@ -17,11 +17,13 @@ export const Default: Story = {
     return (
       <>
         <Button onClick={() => setOpen(true)}>Open Modal</Button>
-        <Modal open={open} onClose={() => setOpen(false)} title="Example Modal">
-          <p className="text-sm text-muted-foreground">
-            This is a modal dialog with focus trap and keyboard support.
-          </p>
-          <div className="mt-4 flex justify-end gap-2">
+        <Modal
+          open={open}
+          onClose={() => setOpen(false)}
+          title="Example Modal"
+          description="This is a modal dialog with focus trap and keyboard support."
+        >
+          <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={() => setOpen(false)}>
               Cancel
             </Button>
