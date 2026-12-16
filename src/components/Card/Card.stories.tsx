@@ -45,3 +45,16 @@ export const Interactive: Story = {
     </Card>
   ),
 };
+
+export const TitleLevel: StoryObj = {
+  render: () => (
+    <div>
+      <h1 className="mb-4 text-2xl font-semibold">Page title</h1>
+      <Card>
+        <CardHeader>
+          <CardTitle as="h2">Second-level card title</CardTitle>
+        </CardHeader>
+      </Card>
+    </div>
+  ),
+};

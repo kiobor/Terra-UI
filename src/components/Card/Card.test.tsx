@@ -63,4 +63,15 @@ describe("Card", () => {
     expect(ref.current).toBe(link);
     expect(await axe(container)).toHaveNoViolations();
   });
+
+  it("renders the title as h3 by default and as the chosen level with `as`", () => {
+    render(
+      <Card>
+        <CardTitle>Default</CardTitle>
+        <CardTitle as="h2">Second level</CardTitle>
+      </Card>,
+    );
+    expect(screen.getByRole("heading", { name: "Default", level: 3 })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Second level", level: 2 })).toBeInTheDocument();
+  });
 });

@@ -7,4 +7,5 @@ export {
   CardFooter,
   cardVariants,
   type CardProps,
+  type CardTitleProps,
 } from "./Card";

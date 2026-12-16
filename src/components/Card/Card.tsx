@@ -39,9 +39,16 @@ const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDiv
 );
 CardHeader.displayName = "CardHeader";
 
-const CardTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHeadingElement>>(
-  ({ className, ...props }, ref) => (
-    <h3
+type HeadingLevel = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+
+interface CardTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
+  /** Livello dell'intestazione. Predefinito h3; sceglilo in modo che non salti livelli rispetto alla pagina. */
+  as?: HeadingLevel;
+}
+
+const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
+  ({ className, as: Comp = "h3", ...props }, ref) => (
+    <Comp
       ref={ref}
       className={cn("font-display text-xl font-semibold leading-tight tracking-tight", className)}
       {...props}
@@ -81,4 +88,5 @@ export {
   CardFooter,
   cardVariants,
   type CardProps,
+  type CardTitleProps,
 };

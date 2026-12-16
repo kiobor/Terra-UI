@@ -81,11 +81,11 @@ Questo documento **non è una dichiarazione di conformità**. Riporta ciò che i
 
 ### Card
 
-- **Pattern**: `div`; con `asChild` l'elemento figlio (per esempio un link) riceve classi e ref. Titolo `h3`. Nessun ruolo proprio.
+- **Pattern**: `div`; con `asChild` l'elemento figlio (per esempio un link) riceve classi e ref. Titolo `h3` per impostazione predefinita, `as` sceglie il livello da `h1` a `h6`. Nessun ruolo proprio.
 - **Tastiera**: nessuna propria; con `asChild` quella dell'elemento figlio.
 - **Criteri**: 1.3.1, 2.1.1, 4.1.2.
-- **Evidenza**: unitari `has no accessibility violations` (variante predefinita), `renders the child element with asChild, keeping classes and ref`.
-- **Limiti**: **la variante `interactive` senza `asChild` ha solo l'aspetto cliccabile**: niente ruolo, `tabIndex` o gestione tasti. Va usata con `asChild` su un link o un bottone vero, oppure racchiusa in uno di questi. Livello di intestazione fisso.
+- **Evidenza**: unitari `has no accessibility violations` (variante predefinita), `renders the child element with asChild, keeping classes and ref`, `renders the title as h3 by default and as the chosen level with `as``.
+- **Limiti**: **la variante `interactive` senza `asChild` ha solo l'aspetto cliccabile**: niente ruolo, `tabIndex` o gestione tasti. Va usata con `asChild` su un link o un bottone vero, oppure racchiusa in uno di questi. Il livello del titolo non si adegua da solo alla pagina: va scelto con `as` per non saltare livelli (axe `heading-order`).
 
 ### Checkbox
 

@@ -15,6 +15,7 @@ export {
   CardFooter,
   cardVariants,
   type CardProps,
+  type CardTitleProps,
 } from "./Card";
 export { Switch, switchVariants, type SwitchProps } from "./Switch";
 export {
