@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { axe } from "vitest-axe";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { DataTable } from "./DataTable";
 
@@ -82,5 +82,29 @@ describe("DataTable labels", () => {
     await user.click(screen.getByRole("checkbox", { name: "Seleziona Aldo" }));
     expect(screen.getByRole("status")).toHaveTextContent("1 righe selezionate su 2");
     expect(screen.getByRole("checkbox", { name: "Seleziona tutte le righe" })).toBeInTheDocument();
+  });
+
+  it("renders custom cell content but still sorts on value", async () => {
+    const user = userEvent.setup();
+    render(
+      <DataTable
+        caption="People"
+        rows={rows}
+        getRowId={(r) => r.id}
+        columns={[
+          {
+            key: "name",
+            header: "Name",
+            value: (r) => r.name,
+            render: (r) => <a href={`/people/${r.id}`}>{r.name}</a>,
+            sortable: true,
+          },
+        ]}
+      />,
+    );
+    expect(screen.getByRole("link", { name: "Aldo" })).toHaveAttribute("href", "/people/2");
+    await user.click(screen.getByRole("button", { name: "Name" }));
+    expect(firstRow()).toHaveTextContent("Aldo");
+    expect(within(firstRow()).getByRole("link", { name: "Aldo" })).toBeInTheDocument();
   });
 });

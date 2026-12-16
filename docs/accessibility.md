@@ -108,8 +108,8 @@ Questo documento **non è una dichiarazione di conformità**. Riporta ciò che i
 - **Pattern**: tabella nativa con `caption` e `th scope="col"`; ordinamento con bottoni e `aria-sort`; caselle native; `role="status"` per ordinamento e selezione; contenitore `role="region"` focalizzabile.
 - **Tastiera**: nativa di bottoni e caselle; la regione riceve il focus per lo scroll del browser.
 - **Criteri**: 1.3.1, 1.4.10 (eccezione per tabelle), 2.1.1, 2.4.7, 2.5.8, 4.1.2, 4.1.3.
-- **Evidenza**: unitari `sorts numbers and exposes the direction`, `selects one row and then all rows`, `lets checkbox labels and announcements be replaced`, `has no accessibility violations`. E-KB `data table: sorting from the keyboard`. Token: `foreground` su `muted` (riga selezionata).
-- **Limiti**: nessuna intestazione di riga (`th scope="row"`). Annunci ed etichette delle caselle predefiniti in inglese, sostituibili (`selectAllLabel`, `selectRowLabel`, `sortMessage`, `selectionMessage`). La regione è un punto di Tab anche senza overflow. Scroll da tastiera della regione senza test.
+- **Evidenza**: unitari `sorts numbers and exposes the direction`, `selects one row and then all rows`, `lets checkbox labels and announcements be replaced`, `renders custom cell content but still sorts on value`, `has no accessibility violations`. E-KB `data table: sorting from the keyboard`. Token: `foreground` su `muted` (riga selezionata).
+- **Limiti**: nessuna intestazione di riga (`th scope="row"`). Annunci ed etichette delle caselle predefiniti in inglese, sostituibili (`selectAllLabel`, `selectRowLabel`, `sortMessage`, `selectionMessage`). La regione è un punto di Tab anche senza overflow. Scroll da tastiera della regione senza test. Con `render` l'accessibilità del contenuto (nome del link, contrasto del badge) è di chi lo scrive: `value` resta il testo usato per ordinare.
 
 ### Drawer
 

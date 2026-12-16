@@ -27,3 +27,27 @@ export const Default: StoryObj = {
     />
   ),
 };
+
+export const CustomCells: StoryObj = {
+  render: () => (
+    <DataTable
+      caption="Projects with links"
+      rows={rows}
+      getRowId={(r) => r.id}
+      columns={[
+        {
+          key: "project",
+          header: "Project",
+          value: (r) => r.project,
+          render: (r) => (
+            <a className="font-medium underline" href={`#${r.id}`}>
+              {r.project}
+            </a>
+          ),
+          sortable: true,
+        },
+        { key: "tests", header: "Tests", value: (r) => r.tests, sortable: true },
+      ]}
+    />
+  ),
+};

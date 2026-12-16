@@ -5,7 +5,10 @@ import { emptyCheckbox } from "../../lib/nativeControl";
 interface DataTableColumn<Row> {
   key: string;
   header: string;
+  /** Testo della cella: serve all'ordinamento e, senza `render`, è ciò che si vede. */
   value: (row: Row) => string | number;
+  /** Contenuto visibile al posto di `value` (link, badge). L'ordinamento resta su `value`. */
+  render?: (row: Row) => React.ReactNode;
   sortable?: boolean;
 }
 
@@ -165,7 +168,7 @@ function DataTable<Row>({
                 )}
                 {columns.map((c) => (
                   <td key={c.key} className="p-2">
-                    {c.value(row)}
+                    {c.render ? c.render(row) : c.value(row)}
                   </td>
                 ))}
               </tr>
