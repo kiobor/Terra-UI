@@ -1,6 +1,6 @@
 # Verifica con screen reader
 
-Da compilare a mano: i test automatici non la sostituiscono. NVDA con Firefox o Chrome su Windows; Orca con Firefox su Linux.
+Da compilare a mano: i test automatici non la sostituiscono. Passi da seguire con Orca: [screen-reader-guida.md](screen-reader-guida.md). NVDA con Firefox o Chrome su Windows; Orca con Firefox su Linux.
 
 | Componente | Cosa ascoltare | NVDA | Orca | Data e note |
 |---|---|---|---|---|
