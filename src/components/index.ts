@@ -48,6 +48,8 @@ export {
 export { Combobox, type ComboboxProps, type ComboboxOption } from "./Combobox";
 export { DataTable, type DataTableProps, type DataTableColumn } from "./DataTable";
 export { BarChart, type BarChartProps, type BarChartDatum } from "./BarChart";
+export { StatTile, type StatTileProps } from "./StatTile";
+export { LineChart, type LineChartProps, type LineChartDatum } from "./LineChart";
 export { Menu, type MenuProps, type MenuItem } from "./Menu";
 export { Checkbox, type CheckboxProps } from "./Checkbox";
 export { RadioGroup, type RadioGroupProps, type RadioGroupOption } from "./RadioGroup";

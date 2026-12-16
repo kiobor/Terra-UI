@@ -143,6 +143,14 @@ Questo documento **non è una dichiarazione di conformità**. Riporta ciò che i
 - **Evidenza**: unitari `associates with input via htmlFor`, `shows required indicator`, `has no accessibility violations`.
 - **Limiti**: l'obbligatorietà va impostata anche sul controllo (`required`); il significato dell'asterisco va spiegato nel modulo.
 
+### LineChart
+
+- **Pattern**: come BarChart: `figure` con `aria-labelledby`, riepilogo testuale, disegno SVG `aria-hidden`, tabella nativa con `caption` e `th scope` dentro `details`/`summary`.
+- **Tastiera**: nativa di `summary`.
+- **Criteri**: 1.1.1, 1.3.1, 1.4.1, 1.4.11, 2.1.1.
+- **Evidenza**: unitari `offers a summary and the data as a table`, `hides the drawing from assistive technology`, `has no accessibility violations`, `does not break with no data or an all-zero series`, `keeps the line visible in forced colors and allows duplicate labels` (solo classi). Token: `primary` su `background`/`surface`, `border-strong` per l'asse.
+- **Limiti**: una sola serie, valori non negativi, asse Y con solo massimo e zero. La qualità di `summary` dipende da chi usa il componente. Resa in forced colors non provata in un browser. Nessun E-KB né E-RB dedicato: la tabella è coperta dal test su tutte le storie (axe, due temi, 320 px). Testo predefinito del toggle in inglese, sostituibile (`tableToggleLabel`).
+
 ### Menu
 
 - **Pattern**: WAI-ARIA Menu Button con roving `tabindex`; `aria-haspopup`, `aria-expanded`, `role="menu"`/`menuitem`, `aria-disabled`.
@@ -214,6 +222,14 @@ Questo documento **non è una dichiarazione di conformità**. Riporta ciò che i
 - **Criteri**: 1.1.1, 2.2.2, 4.1.3.
 - **Evidenza**: unitari `renders with status role`, `announces a default label that can be replaced` (controlla il testo, non l'annuncio), `has no accessibility violations`.
 - **Limiti**: la regione viene inserita insieme al testo: l'annuncio non è garantito. Resta animato con reduced motion per scelta.
+
+### StatTile
+
+- **Pattern**: `Card` con una lista di descrizione (`dl`): `dt` etichetta, `dd` valore, `dd` contesto facoltativo. Il valore è letto insieme alla sua etichetta.
+- **Tastiera**: nessuna propria; non è interattivo.
+- **Criteri**: 1.3.1, 1.4.3.
+- **Evidenza**: unitari `pairs the label with the value and the hint`, `omits the hint when there is none and accepts text values`, `has no accessibility violations`. Token: `foreground` e `muted-foreground` su `surface`.
+- **Limiti**: non annuncia i cambi di valore: se il numero si aggiorna in diretta serve una regione `aria-live` a parte. Un gruppo di tile non è una lista: se serve l'elenco, va racchiuso in `ul`/`li` da chi lo usa.
 
 ### Switch
 

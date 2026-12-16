@@ -10,6 +10,7 @@ Da compilare a mano: i test automatici non la sostituiscono. NVDA con Firefox o 
 | Tabs | Nome del tab, posizione, selezionato, contenuto del pannello | da fare | da fare | |
 | DataTable | Didascalia, intestazioni, direzione di ordinamento, righe selezionate | da fare | da fare | |
 | BarChart | Titolo, riepilogo, apertura e lettura della tabella | da fare | da fare | |
+| LineChart | Titolo, riepilogo, apertura e lettura della tabella; il disegno non deve essere letto | da fare | da fare | |
 | Accordion | Stato espanso, intestazione, regione | da fare | da fare | |
 | Tooltip | Descrizione al focus, chiusura con Escape | da fare | da fare | |
 | Toast | Annuncio di stato ed errore senza spostare il focus | da fare | da fare | |
@@ -20,6 +21,7 @@ Da compilare a mano: i test automatici non la sostituiscono. NVDA con Firefox o 
 | Breadcrumb | Nome della navigazione, numero di voci, pagina corrente, separatori non letti | da fare | da fare | |
 | Button | Nome, ruolo, stato disabilitato; con `asChild` ruolo di link | da fare | da fare | |
 | Card | Livello del titolo, ordine di lettura; variante interattiva: se viene presentata come azionabile | da fare | da fare | |
+| StatTile | Etichetta letta insieme al valore e al contesto, non come frammenti scollegati | da fare | da fare | |
 | Checkbox | Nome, stato selezionato, non selezionato, parziale e disabilitato | da fare | da fare | |
 | Drawer | Titolo e descrizione all'apertura, sfondo non esplorabile, focus alla chiusura | da fare | da fare | |
 | Field | Etichetta, obbligatorio, suggerimento, non valido; annuncio dell'errore quando compare, senza doppioni | da fare | da fare | |

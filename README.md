@@ -55,6 +55,7 @@ Fonts are not bundled: load Instrument Sans, Bricolage Grotesque and JetBrains M
 | Field | Label, hint and error wiring for a control |
 | Input | Text input field |
 | Label | Form field label |
+| LineChart | Line chart with text summary and data table |
 | Menu | Menu button, WAI-ARIA menu pattern |
 | Modal | Dialog overlay with focus trap |
 | Pagination | Page navigation |
@@ -64,6 +65,7 @@ Fonts are not bundled: load Instrument Sans, Bricolage Grotesque and JetBrains M
 | Select | Dropdown selection |
 | Skeleton | Decorative loading placeholder |
 | Spinner | Loading indicator |
+| StatTile | Labelled value with context, for dashboards |
 | StreamingText | Incremental text with stop control (AI interfaces) |
 | Switch | Toggle control |
 | Tabs | Tabbed content navigation |
