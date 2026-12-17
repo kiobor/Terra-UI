@@ -5,7 +5,7 @@ import { Modal, type ModalProps } from "../Modal";
 
 // starting: anima l'ingresso senza bisogno di un keyframe per ogni lato.
 const drawerVariants = cva(
-  "animate-none transition-[translate] duration-(--spazio-duration-base) ease-spazio",
+  "animate-none transition-[translate] duration-(--terra-duration-base) ease-terra",
   {
     variants: {
       side: {

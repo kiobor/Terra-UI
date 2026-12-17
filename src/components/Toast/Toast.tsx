@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/cn";
 
 const toastVariants = cva(
-  "pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-(--spazio-surface-radius) border border-l-4 p-4 shadow-lg animate-[slideInRight_200ms_ease-out]",
+  "pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-(--terra-surface-radius) border border-l-4 p-4 shadow-lg animate-[slideInRight_200ms_ease-out]",
   {
     variants: {
       variant: {

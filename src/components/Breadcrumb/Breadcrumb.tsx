@@ -48,7 +48,7 @@ const Breadcrumb = React.forwardRef<HTMLElement, BreadcrumbProps>(
                     itemClasses,
                     isCurrent ? "font-semibold text-foreground" : "text-muted-foreground",
                     href !== undefined &&
-                      "rounded-(--spazio-control-radius) underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background",
+                      "rounded-(--terra-control-radius) underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background",
                     className,
                   )}
                 >

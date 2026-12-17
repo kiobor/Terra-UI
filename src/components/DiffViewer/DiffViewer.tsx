@@ -37,7 +37,7 @@ const DiffViewer = React.forwardRef<HTMLDivElement, DiffViewerProps>(
         ref={ref}
         // relative: tiene il testo sr-only (absolute) dentro l'area di scorrimento.
         className={cn(
-          "relative w-full min-w-0 max-w-full overflow-x-auto rounded-(--spazio-surface-radius) border border-border bg-surface py-2 font-mono text-xs text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background",
+          "relative w-full min-w-0 max-w-full overflow-x-auto rounded-(--terra-surface-radius) border border-border bg-surface py-2 font-mono text-xs text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background",
           className,
         )}
         {...props}

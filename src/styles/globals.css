@@ -6,14 +6,14 @@
 @layer base {
   /* Un sottoalbero con tema forzato deve ricolorare anche testo e sfondo. */
   [data-theme] {
-    background-color: var(--spazio-color-background);
-    color: var(--spazio-color-foreground);
+    background-color: var(--terra-color-background);
+    color: var(--terra-color-foreground);
   }
 
   body {
-    background-color: var(--spazio-color-background);
-    color: var(--spazio-color-foreground);
-    font-family: var(--spazio-font-sans);
+    background-color: var(--terra-color-background);
+    color: var(--terra-color-foreground);
+    font-family: var(--terra-font-sans);
     -webkit-font-smoothing: antialiased;
   }
 }

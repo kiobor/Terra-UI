@@ -15,7 +15,7 @@ import { mergeRefs } from "../../lib/mergeRefs";
 import { useFocusTrap } from "../../lib/useFocusTrap";
 
 const modalVariants = cva(
-  "relative w-full max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-(--spazio-surface-radius) border border-border bg-surface p-6 text-foreground shadow-lg",
+  "relative w-full max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-(--terra-surface-radius) border border-border bg-surface p-6 text-foreground shadow-lg",
   {
     variants: {
       size: {

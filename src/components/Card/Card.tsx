@@ -4,13 +4,13 @@ import { cn } from "../../lib/cn";
 import { Slot } from "../../lib/Slot";
 
 const cardVariants = cva(
-  "rounded-(--spazio-surface-radius) border border-border bg-surface text-foreground shadow-sm",
+  "rounded-(--terra-surface-radius) border border-border bg-surface text-foreground shadow-sm",
   {
     variants: {
       variant: {
         default: "",
         interactive:
-          "block cursor-pointer text-left transition-[box-shadow,border-color,translate] duration-(--spazio-duration-base) ease-spazio hover:-translate-y-0.5 hover:border-border-strong hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background",
+          "block cursor-pointer text-left transition-[box-shadow,border-color,translate] duration-(--terra-duration-base) ease-terra hover:-translate-y-0.5 hover:border-border-strong hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background",
       },
     },
     defaultVariants: {

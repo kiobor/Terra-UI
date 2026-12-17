@@ -64,7 +64,7 @@ const ApprovalGate = React.forwardRef<HTMLDivElement, ApprovalGateProps>(
       <div
         ref={ref}
         className={cn(
-          "w-full min-w-0 space-y-3 break-words rounded-(--spazio-surface-radius) border border-border-strong bg-surface p-4 text-sm text-foreground",
+          "w-full min-w-0 space-y-3 break-words rounded-(--terra-surface-radius) border border-border-strong bg-surface p-4 text-sm text-foreground",
           className,
         )}
         {...props}
@@ -79,7 +79,7 @@ const ApprovalGate = React.forwardRef<HTMLDivElement, ApprovalGateProps>(
         <div
           role="status"
           className={cn(
-            "flex items-center gap-2 rounded-(--spazio-control-radius) border border-border px-3 py-2 font-semibold",
+            "flex items-center gap-2 rounded-(--terra-control-radius) border border-border px-3 py-2 font-semibold",
             current.className,
           )}
         >

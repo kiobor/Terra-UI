@@ -135,7 +135,7 @@ const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
           aria-activedescendant={activeId}
           value={query ?? selectedLabel}
           className={cn(
-            "flex h-(--spazio-control-height-md) w-full rounded-(--spazio-control-radius) border border-border-strong bg-surface px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background disabled:cursor-not-allowed disabled:opacity-50",
+            "flex h-(--terra-control-height-md) w-full rounded-(--terra-control-radius) border border-border-strong bg-surface px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background disabled:cursor-not-allowed disabled:opacity-50",
             className,
           )}
           onChange={(e) => {

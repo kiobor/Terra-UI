@@ -1,4 +1,4 @@
-# Contributing to Spazio UI
+# Contributing to Terra UI
 
 ## Development Setup
 

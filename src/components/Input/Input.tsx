@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/cn";
 
 const inputVariants = cva(
-  "flex w-full rounded-(--spazio-control-radius) border bg-surface text-foreground px-3 py-2 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background disabled:cursor-not-allowed disabled:opacity-50",
+  "flex w-full rounded-(--terra-control-radius) border bg-surface text-foreground px-3 py-2 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       variant: {
@@ -11,9 +11,9 @@ const inputVariants = cva(
         error: "border-destructive focus-visible:ring-destructive",
       },
       inputSize: {
-        sm: "h-(--spazio-control-height-sm) text-xs",
-        md: "h-(--spazio-control-height-md) text-sm",
-        lg: "h-(--spazio-control-height-lg) text-base",
+        sm: "h-(--terra-control-height-sm) text-xs",
+        md: "h-(--terra-control-height-md) text-sm",
+        lg: "h-(--terra-control-height-lg) text-base",
       },
     },
     defaultVariants: {

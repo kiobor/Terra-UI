@@ -3,7 +3,7 @@ import { cva } from "class-variance-authority";
 import { cn } from "../../lib/cn";
 
 const paginationButtonVariants = cva(
-  "inline-flex h-8 min-w-7 items-center justify-center rounded-(--spazio-control-radius) px-1 text-sm font-semibold tabular-nums sm:min-w-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background aria-disabled:cursor-not-allowed aria-disabled:opacity-50",
+  "inline-flex h-8 min-w-7 items-center justify-center rounded-(--terra-control-radius) px-1 text-sm font-semibold tabular-nums sm:min-w-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background aria-disabled:cursor-not-allowed aria-disabled:opacity-50",
   {
     variants: {
       current: {

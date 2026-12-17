@@ -45,7 +45,7 @@ const ToolCall = React.forwardRef<HTMLDivElement, ToolCallProps>(
       <div
         ref={ref}
         className={cn(
-          "w-full min-w-0 rounded-(--spazio-surface-radius) border border-border bg-surface p-4 text-sm text-foreground",
+          "w-full min-w-0 rounded-(--terra-surface-radius) border border-border bg-surface p-4 text-sm text-foreground",
           className,
         )}
         {...props}
@@ -55,7 +55,7 @@ const ToolCall = React.forwardRef<HTMLDivElement, ToolCallProps>(
           <span
             role="status"
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-(--spazio-control-radius) border border-border px-2 py-0.5 text-xs font-semibold",
+              "inline-flex items-center gap-1.5 rounded-(--terra-control-radius) border border-border px-2 py-0.5 text-xs font-semibold",
               current.className,
             )}
           >
@@ -86,7 +86,7 @@ const ToolCall = React.forwardRef<HTMLDivElement, ToolCallProps>(
                 <summary className="cursor-pointer rounded-sm py-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background">
                   {label}
                 </summary>
-                <div className="mt-1 whitespace-pre-wrap break-words rounded-(--spazio-control-radius) border border-border bg-muted p-3 font-mono text-xs">
+                <div className="mt-1 whitespace-pre-wrap break-words rounded-(--terra-control-radius) border border-border bg-muted p-3 font-mono text-xs">
                   {content}
                 </div>
               </details>

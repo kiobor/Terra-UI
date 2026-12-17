@@ -116,7 +116,7 @@ const TabsList = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivEl
         }}
         role="tablist"
         className={cn(
-          "inline-flex items-center justify-center rounded-(--spazio-surface-radius) border border-border bg-muted p-1 text-muted-foreground",
+          "inline-flex items-center justify-center rounded-(--terra-surface-radius) border border-border bg-muted p-1 text-muted-foreground",
           className,
         )}
         onKeyDown={handleKeyDown}
@@ -150,7 +150,7 @@ const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
         className={cn(
           "inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background disabled:pointer-events-none disabled:opacity-50",
           isSelected
-            ? "bg-surface text-foreground shadow-[inset_0_-2px_0_var(--spazio-color-primary),var(--spazio-shadow-sm)] forced-colors:border-b-2 forced-colors:border-[Highlight]"
+            ? "bg-surface text-foreground shadow-[inset_0_-2px_0_var(--terra-color-primary),var(--terra-shadow-sm)] forced-colors:border-b-2 forced-colors:border-[Highlight]"
             : "hover:text-foreground",
           className,
         )}

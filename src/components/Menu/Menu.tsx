@@ -118,7 +118,7 @@ const Menu = React.forwardRef<HTMLButtonElement, MenuProps>(
             onMouseDown={(e) => {
               if (e.target === e.currentTarget) e.preventDefault();
             }}
-            className="absolute left-0 top-full z-50 mt-1 flex min-w-full flex-col rounded-(--spazio-control-radius) border border-border bg-surface p-1 shadow-md"
+            className="absolute left-0 top-full z-50 mt-1 flex min-w-full flex-col rounded-(--terra-control-radius) border border-border bg-surface p-1 shadow-md"
           >
             {items.map((item, index) => (
               <button

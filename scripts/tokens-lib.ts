@@ -34,7 +34,7 @@ function flatten(group: TokenGroup, prefix: string[] = []): [string, Token][] {
   });
 }
 
-const cssName = (path: string) => `--spazio-${path.replace(/\./g, "-")}`;
+const cssName = (path: string) => `--terra-${path.replace(/\./g, "-")}`;
 const raw = (token: Token, theme: Theme) => (theme === "dark" && token.dark) || token.value;
 
 function resolve(all: Map<string, Token>, path: string, theme: Theme, seen: string[] = []): string {

@@ -10,7 +10,7 @@ export default meta;
 const rows = [
   { id: "1", project: "Nosh", tests: 12 },
   { id: "2", project: "Skylark", tests: 18 },
-  { id: "3", project: "Spazio UI", tests: 30 },
+  { id: "3", project: "Terra UI", tests: 30 },
 ];
 
 export const Default: StoryObj = {

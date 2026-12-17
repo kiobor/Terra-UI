@@ -24,16 +24,16 @@ describe("buildTokens", () => {
 
   it("emits light and dark values and keeps palette references", () => {
     const { css } = buildTokens(base);
-    expect(css).toContain("--spazio-color-foreground: var(--spazio-palette-ink);");
-    expect(css).toMatch(/\[data-theme="dark"\][^}]*--spazio-color-foreground: var\(--spazio-palette-paper\)/);
+    expect(css).toContain("--terra-color-foreground: var(--terra-palette-ink);");
+    expect(css).toMatch(/\[data-theme="dark"\][^}]*--terra-color-foreground: var\(--terra-palette-paper\)/);
     expect(css).toContain("prefers-color-scheme: dark");
   });
 
   it("emits a Tailwind theme and TypeScript names", () => {
     const { theme, ts } = buildTokens(base);
-    expect(theme).toContain("--color-foreground: var(--spazio-color-foreground);");
-    expect(theme).toContain("--radius-control: var(--spazio-radius-control);");
-    expect(ts).toContain('"color.foreground": "--spazio-color-foreground"');
+    expect(theme).toContain("--color-foreground: var(--terra-color-foreground);");
+    expect(theme).toContain("--radius-control: var(--terra-radius-control);");
+    expect(ts).toContain('"color.foreground": "--terra-color-foreground"');
   });
 
   it("rejects an unknown reference", () => {

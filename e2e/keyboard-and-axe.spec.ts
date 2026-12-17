@@ -58,7 +58,7 @@ test("data table: sorting from the keyboard", async ({ page }) => {
   await open(page, "datatable--default");
   await page.getByRole("button", { name: "Tests" }).press("Enter");
   await page.getByRole("button", { name: "Tests" }).press("Enter");
-  await expect(page.getByRole("row").nth(1)).toContainText("Spazio UI");
+  await expect(page.getByRole("row").nth(1)).toContainText("Terra UI");
   await expectNoViolations(page);
 });
 

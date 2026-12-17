@@ -12,7 +12,7 @@ for (const file of ["dist/index.js", "dist/index.cjs"]) {
 assert(!readFileSync("dist/tokens.js", "utf8").includes("use client"), "tokens.js: non deve essere client");
 assert(!/^\.container\b/m.test(readFileSync("dist/styles.css", "utf8")), "styles.css: classi estranee");
 const css = readFileSync("dist/styles.css", "utf8");
-for (const token of ["--spazio-color-primary", ".bg-primary", ".invisible"]) {
+for (const token of ["--terra-color-primary", ".bg-primary", ".invisible"]) {
   assert(css.includes(token), `styles.css: manca ${token}`);
 }
 console.log("dist: ok");

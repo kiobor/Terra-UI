@@ -1,4 +1,4 @@
-# Spazio UI
+# Terra UI
 
 An accessible, open-source React design system built with Tailwind CSS.
 
@@ -11,8 +11,8 @@ The package is not published on npm yet. Clone the repository and run `npm insta
 ## Quick Start
 
 ```tsx
-import { Button, Input, Card } from "spazio-ui";
-import "spazio-ui/styles.css";
+import { Button, Input, Card } from "terra-ui-react";
+import "terra-ui-react/styles.css";
 
 function App() {
   return (
@@ -28,9 +28,9 @@ Fonts are not bundled: load Instrument Sans, Bricolage Grotesque and JetBrains M
 
 ## Styles
 
-- `spazio-ui/styles.css` is a complete stylesheet for apps without Tailwind. It includes Tailwind's reset, `body` colors and font, and a global reduced-motion rule.
-- Apps already on Tailwind 4 should use `@import "tailwindcss"; @import "spazio-ui/theme.css";` instead.
-- The package entry is a client module. In React Server Components, read tokens from `spazio-ui/tokens`; the `*Variants` helpers can only be called from client components.
+- `terra-ui-react/styles.css` is a complete stylesheet for apps without Tailwind. It includes Tailwind's reset, `body` colors and font, and a global reduced-motion rule.
+- Apps already on Tailwind 4 should use `@import "tailwindcss"; @import "terra-ui-react/theme.css";` instead.
+- The package entry is a client module. In React Server Components, read tokens from `terra-ui-react/tokens`; the `*Variants` helpers can only be called from client components.
 
 ## Components
 
@@ -96,8 +96,8 @@ Evidence per component, with known gaps: [docs/accessibility.md](docs/accessibil
 ## Development
 
 ```bash
-git clone https://github.com/kiobor/Spazio-UI.git
-cd Spazio-UI
+git clone https://github.com/kiobor/Terra-UI.git
+cd Terra-UI
 npm install
 npm run dev          # watch mode
 npm run storybook    # component playground

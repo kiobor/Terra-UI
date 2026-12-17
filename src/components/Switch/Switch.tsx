@@ -86,7 +86,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
       >
         <span
           className={cn(
-            "pointer-events-none block rounded-full bg-surface shadow-sm transition-transform duration-(--spazio-duration-base) ease-spazio forced-colors:bg-[CanvasText]",
+            "pointer-events-none block rounded-full bg-surface shadow-sm transition-transform duration-(--terra-duration-base) ease-terra forced-colors:bg-[CanvasText]",
             thumbSizeMap[resolvedSize],
             isChecked ? thumbTranslateMap[resolvedSize] : "translate-x-0",
           )}

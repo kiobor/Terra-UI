@@ -102,7 +102,7 @@ const Popover = React.forwardRef<HTMLButtonElement, PopoverProps>(
             aria-labelledby={buttonId}
             tabIndex={-1}
             className={cn(
-              "absolute left-0 top-full z-50 mt-2 w-72 max-w-[calc(100vw-1rem)] rounded-(--spazio-surface-radius) border border-border bg-surface p-4 text-sm text-foreground shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+              "absolute left-0 top-full z-50 mt-2 w-72 max-w-[calc(100vw-1rem)] rounded-(--terra-surface-radius) border border-border bg-surface p-4 text-sm text-foreground shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
               "animate-[fadeIn_150ms_ease-out]",
               contentClassName,
             )}

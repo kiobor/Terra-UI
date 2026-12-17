@@ -17,7 +17,7 @@ describe("Button", () => {
 
   it("applies size classes", () => {
     const { container } = render(<Button size="sm">Test</Button>);
-    expect(container.firstChild).toHaveClass("h-(--spazio-control-height-sm)");
+    expect(container.firstChild).toHaveClass("h-(--terra-control-height-sm)");
   });
 
   it("forwards ref", () => {

@@ -8,7 +8,7 @@ const Skeleton = React.forwardRef<HTMLDivElement, SkeletonProps>(({ className, .
     <div
       ref={ref}
       className={cn(
-        "h-4 w-full animate-pulse rounded-(--spazio-control-radius) bg-border forced-colors:border",
+        "h-4 w-full animate-pulse rounded-(--terra-control-radius) bg-border forced-colors:border",
         className,
       )}
       {...props}

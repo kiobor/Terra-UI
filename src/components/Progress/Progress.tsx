@@ -25,7 +25,7 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
       <div
         ref={ref}
         className={cn(
-          "h-2 w-full overflow-hidden rounded-(--spazio-control-radius) border border-border-strong bg-muted",
+          "h-2 w-full overflow-hidden rounded-(--terra-control-radius) border border-border-strong bg-muted",
           className,
         )}
         {...props}
@@ -39,8 +39,8 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
             "h-full forced-colors:bg-[Highlight]",
             // Righe e non un segmento: anche da ferma (reduced motion) non sembra un valore.
             current === undefined
-              ? "w-full animate-pulse bg-[repeating-linear-gradient(135deg,var(--spazio-color-primary)_0_6px,transparent_6px_12px)]"
-              : "bg-primary transition-[width] duration-(--spazio-duration-base) ease-spazio",
+              ? "w-full animate-pulse bg-[repeating-linear-gradient(135deg,var(--terra-color-primary)_0_6px,transparent_6px_12px)]"
+              : "bg-primary transition-[width] duration-(--terra-duration-base) ease-terra",
           )}
           style={current === undefined ? undefined : { width: `${(current / limit) * 100}%` }}
         />

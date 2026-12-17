@@ -59,7 +59,7 @@ const CostMeter = React.forwardRef<HTMLDivElement, CostMeterProps>(
       <div
         ref={ref}
         className={cn(
-          "w-full min-w-0 space-y-3 break-words rounded-(--spazio-surface-radius) border border-border bg-surface p-4 text-sm text-foreground",
+          "w-full min-w-0 space-y-3 break-words rounded-(--terra-surface-radius) border border-border bg-surface p-4 text-sm text-foreground",
           className,
         )}
         {...props}
@@ -96,7 +96,7 @@ const CostMeter = React.forwardRef<HTMLDivElement, CostMeterProps>(
         {/* Regione sempre presente, altrimenti l'avviso che compare non viene annunciato. */}
         <div role="status">
           {warning && (
-            <p className="flex items-center gap-2 rounded-(--spazio-control-radius) border border-warning bg-warning-subtle px-3 py-2 font-semibold">
+            <p className="flex items-center gap-2 rounded-(--terra-control-radius) border border-warning bg-warning-subtle px-3 py-2 font-semibold">
               <svg
                 className="h-4 w-4 shrink-0"
                 viewBox="0 0 24 24"

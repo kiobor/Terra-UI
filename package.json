@@ -1,5 +1,5 @@
 {
-  "name": "spazio-ui",
+  "name": "terra-ui-react",
   "version": "0.0.0",
   "description": "An accessible React design system with Tailwind CSS",
   "type": "module",
@@ -75,7 +75,7 @@
   "author": "kiobor",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kiobor/Spazio-UI"
+    "url": "https://github.com/kiobor/Terra-UI"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

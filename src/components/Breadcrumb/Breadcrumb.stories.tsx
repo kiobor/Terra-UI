@@ -8,7 +8,7 @@ const meta: Meta<typeof Breadcrumb> = {
     items: [
       { label: "Home", href: "#home" },
       { label: "Projects", href: "#projects" },
-      { label: "Spazio UI", href: "#spazio-ui" },
+      { label: "Terra UI", href: "#terra-ui" },
     ],
   },
 };

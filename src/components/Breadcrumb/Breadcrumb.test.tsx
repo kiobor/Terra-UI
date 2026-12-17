@@ -7,7 +7,7 @@ import { Breadcrumb } from "./Breadcrumb";
 const items = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
-  { label: "Spazio", href: "/projects/spazio" },
+  { label: "Terra", href: "/projects/terra" },
 ];
 
 describe("Breadcrumb", () => {
@@ -25,7 +25,7 @@ describe("Breadcrumb", () => {
 
   it("marks only the last item as the current page", () => {
     render(<Breadcrumb items={items} />);
-    expect(screen.getByRole("link", { name: "Spazio" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "Terra" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current");
     expect(screen.getByRole("link", { name: "Projects" })).not.toHaveAttribute("aria-current");
   });
