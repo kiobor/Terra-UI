@@ -15,4 +15,6 @@ const css = readFileSync("dist/styles.css", "utf8");
 for (const token of ["--terra-color-primary", ".bg-primary", ".invisible"]) {
   assert(css.includes(token), `styles.css: manca ${token}`);
 }
+// Con lo splitting le classi stanno nei chunk: @source deve coprirli, non solo index.js.
+assert(readFileSync("dist/theme.css", "utf8").includes('@source "./*.js";'), "theme.css: @source");
 console.log("dist: ok");

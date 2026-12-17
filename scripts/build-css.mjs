@@ -16,4 +16,4 @@ await writeFile(to, css);
 const parts = await Promise.all(
   ["variables.css", "theme.css"].map((file) => readFile(`src/tokens/generated/${file}`, "utf8")),
 );
-await writeFile("dist/theme.css", `${parts.join("\n")}\n@source "./index.js";\n`);
+await writeFile("dist/theme.css", `${parts.join("\n")}\n@source "./*.js";\n`);
