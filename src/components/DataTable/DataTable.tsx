@@ -5,9 +5,9 @@ import { emptyCheckbox } from "../../lib/nativeControl";
 interface DataTableColumn<Row> {
   key: string;
   header: string;
-  /** Testo della cella: serve all'ordinamento e, senza `render`, è ciò che si vede. */
+  /** Cell text: used for sorting and, without `render`, shown as is. */
   value: (row: Row) => string | number;
-  /** Contenuto visibile al posto di `value` (link, badge). L'ordinamento resta su `value`. */
+  /** Visible content instead of `value` (link, badge). Sorting still uses `value`. */
   render?: (row: Row) => React.ReactNode;
   sortable?: boolean;
 }
@@ -17,7 +17,7 @@ interface DataTableProps<Row> {
   columns: DataTableColumn<Row>[];
   rows: Row[];
   getRowId: (row: Row) => string;
-  /** Se presente, aggiunge le caselle di selezione; il testo nomina ogni riga. */
+  /** When set, adds selection checkboxes; the text names each row. */
   getRowLabel?: (row: Row) => string;
   onSelectionChange?: (ids: string[]) => void;
   selectAllLabel?: string;

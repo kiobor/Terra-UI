@@ -31,7 +31,7 @@ const overlayClasses = {
 interface DrawerProps
   extends Omit<ModalProps, "size" | "overlayClassName">, VariantProps<typeof drawerVariants> {}
 
-/** Pannello laterale modale: è un Modal con un'altra posizione. */
+/** Modal side panel: a Modal in a different position. */
 const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
   ({ side, className, ...props }, ref) => (
     <Modal

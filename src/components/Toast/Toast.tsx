@@ -53,7 +53,7 @@ interface ToastProps
   description?: string;
   onDismiss: (event?: React.MouseEvent<HTMLButtonElement>) => void;
   dismissLabel?: string;
-  /** Parola che precede il titolo per gli screen reader; ignorata nella variante default. */
+  /** Word read before the title by screen readers; ignored in the default variant. */
   typeLabel?: string;
   className?: string;
 }

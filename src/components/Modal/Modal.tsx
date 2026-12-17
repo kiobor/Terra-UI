@@ -45,7 +45,7 @@ const ParentDialogReady = createContext(true);
 
 const subscribeNever = () => () => {};
 
-/** Focus trap, Escape, blocco dello scroll e ref unito per un dialogo modale. */
+/** Focus trap, Escape, scroll lock and merged ref for a modal dialog. */
 function useModalDialog(
   open: boolean,
   onClose: () => void,
@@ -104,11 +104,11 @@ interface ModalProps
   open: boolean;
   onClose: () => void;
   title: string;
-  /** Testo di contesto annunciato all'apertura (aria-describedby). */
+  /** Context text announced on open (aria-describedby). */
   description?: string;
   closeLabel?: string;
   children: React.ReactNode;
-  /** Classi del contenitore a tutto schermo, per cambiare la posizione del pannello. */
+  /** Classes for the full-screen container, to change the panel position. */
   overlayClassName?: string;
 }
 

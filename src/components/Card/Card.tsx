@@ -42,7 +42,7 @@ CardHeader.displayName = "CardHeader";
 type HeadingLevel = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
 interface CardTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
-  /** Livello dell'intestazione. Predefinito h3; sceglilo in modo che non salti livelli rispetto alla pagina. */
+  /** Heading level. Defaults to h3; pick one that does not skip levels on the page. */
   as?: HeadingLevel;
 }
 

@@ -23,10 +23,10 @@ interface ApprovalGateProps extends Omit<
   "title" | "children"
 > {
   title: React.ReactNode;
-  /** Cosa succede se si approva. */
+  /** What happens on approval. */
   description: React.ReactNode;
   preview?: React.ReactNode;
-  /** Controllato: chi usa il componente deve cambiarlo subito e rendere l'azione non ripetibile. */
+  /** Controlled: update it as soon as the user decides, so the action cannot be repeated. */
   state?: ApprovalState;
   onApprove: () => void;
   onReject: () => void;

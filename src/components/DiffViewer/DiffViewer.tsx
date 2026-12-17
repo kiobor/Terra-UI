@@ -8,7 +8,7 @@ interface DiffLine {
 
 interface DiffViewerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
   lines: DiffLine[];
-  /** Nome della regione scorrevole. */
+  /** Name of the scrollable region. */
   label?: string;
   addedLabel?: string;
   removedLabel?: string;

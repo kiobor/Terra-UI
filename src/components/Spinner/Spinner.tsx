@@ -17,7 +17,7 @@ const spinnerVariants = cva("animate-spin text-muted-foreground", {
 
 interface SpinnerProps
   extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof spinnerVariants> {
-  /** Testo annunciato dagli screen reader. */
+  /** Text announced by screen readers. */
   label?: string;
 }
 

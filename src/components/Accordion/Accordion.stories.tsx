@@ -21,8 +21,8 @@ export const Single: Story = {
         <AccordionContent>Yes. It ships with Tailwind CSS classes.</AccordionContent>
       </AccordionItem>
       <AccordionItem value="item-3">
-        <AccordionTrigger>Is it animated?</AccordionTrigger>
-        <AccordionContent>Not yet, but CSS transitions can be added.</AccordionContent>
+        <AccordionTrigger>Does it support dark mode?</AccordionTrigger>
+        <AccordionContent>Yes. Both themes come from the same design tokens.</AccordionContent>
       </AccordionItem>
     </Accordion>
   ),

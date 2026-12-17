@@ -8,13 +8,13 @@ import "./preview.css";
 const preview: Preview = {
   globalTypes: {
     theme: {
-      description: "Tema",
+      description: "Theme",
       toolbar: {
-        title: "Tema",
+        title: "Theme",
         icon: "contrast",
         items: [
-          { value: "light", title: "Chiaro" },
-          { value: "dark", title: "Scuro" },
+          { value: "light", title: "Light" },
+          { value: "dark", title: "Dark" },
         ],
         dynamicTitle: true,
       },

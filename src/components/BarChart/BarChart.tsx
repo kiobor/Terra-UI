@@ -3,13 +3,13 @@ import { cn } from "../../lib/cn";
 
 interface BarChartDatum {
   label: string;
-  /** Valore non negativo. */
+  /** Non-negative value. */
   value: number;
 }
 
 interface BarChartProps extends React.HTMLAttributes<HTMLElement> {
   title: string;
-  /** Il messaggio del grafico in una frase: è l'alternativa testuale principale. */
+  /** The chart's message in one sentence: it is the main text alternative. */
   summary: string;
   data: BarChartDatum[];
   categoryLabel: string;
@@ -17,7 +17,7 @@ interface BarChartProps extends React.HTMLAttributes<HTMLElement> {
   tableToggleLabel?: string;
 }
 
-/** Barre orizzontali con riepilogo testuale e tabella dei dati. */
+/** Horizontal bars with a text summary and a data table. */
 const BarChart = React.forwardRef<HTMLElement, BarChartProps>(
   (
     {

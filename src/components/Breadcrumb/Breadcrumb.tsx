@@ -6,7 +6,7 @@ type BreadcrumbEntry = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "chil
 };
 
 interface BreadcrumbProps extends Omit<React.HTMLAttributes<HTMLElement>, "children"> {
-  /** In ordine dalla radice; l'ultima voce è la pagina corrente. */
+  /** Ordered from the root; the last item is the current page. */
   items: BreadcrumbEntry[];
 }
 

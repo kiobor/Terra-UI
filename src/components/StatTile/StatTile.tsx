@@ -2,14 +2,14 @@ import React from "react";
 import { Card } from "../Card";
 
 interface StatTileProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Cosa misura il numero. */
+  /** What the number measures. */
   label: string;
   value: string | number;
-  /** Contesto breve sotto il valore (per esempio «15 in totale»). */
+  /** Short context below the value (for example “15 in total”). */
   hint?: string;
 }
 
-/** Indicatore con etichetta, valore e contesto: una lista di descrizione, letta come un tutt'uno. */
+/** Indicator with label, value and context: a description list, read as one unit. */
 const StatTile = React.forwardRef<HTMLDivElement, StatTileProps>(
   ({ label, value, hint, className, ...props }, ref) => (
     <Card ref={ref} className={className} {...props}>

@@ -38,7 +38,7 @@ const icons: Record<AlertVariant, { color: string; path: string }> = {
 interface AlertProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, "title">, VariantProps<typeof alertVariants> {
   title?: React.ReactNode;
-  /** Annuncia subito il messaggio agli screen reader (role="alert"). */
+  /** Announces the message to screen readers right away (role="alert"). */
   live?: boolean;
 }
 

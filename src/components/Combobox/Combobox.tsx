@@ -23,7 +23,7 @@ interface ComboboxProps extends Omit<
 const defaultResultsMessage = (count: number) =>
   count === 1 ? "1 result available" : `${count} results available`;
 
-/** Combobox con lista filtrata, secondo il pattern WAI-ARIA (focus sempre sull'input). */
+/** Combobox with a filtered list, following the WAI-ARIA pattern (focus stays on the input). */
 const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(
   (
     {

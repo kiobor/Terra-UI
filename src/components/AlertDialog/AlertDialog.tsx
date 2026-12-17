@@ -11,7 +11,7 @@ interface AlertDialogProps extends Omit<
   open: boolean;
   title: string;
   description: string;
-  /** Chiamata dal bottone di annullamento e da Escape. */
+  /** Called by the cancel button and by Escape. */
   onCancel: () => void;
   onConfirm: () => void;
   cancelLabel?: string;
@@ -19,7 +19,7 @@ interface AlertDialogProps extends Omit<
   destructive?: boolean;
 }
 
-/** Dialogo di conferma secondo il pattern WAI-ARIA alertdialog: il backdrop non chiude. */
+/** Confirmation dialog following the WAI-ARIA alertdialog pattern: clicking the backdrop does not close it. */
 const AlertDialog = React.forwardRef<HTMLDivElement, AlertDialogProps>(
   (
     {

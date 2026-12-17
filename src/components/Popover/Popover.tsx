@@ -7,13 +7,13 @@ import { buttonVariants } from "../Button";
 const VIEWPORT_GAP = 8;
 
 interface PopoverProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Contenuto del bottone, che dà anche il nome al dialogo. */
+  /** Button content, which also names the dialog. */
   label: React.ReactNode;
   children: React.ReactNode;
   contentClassName?: string;
 }
 
-/** Disclosure con dialogo non modale: il focus resta libero e uscendo il pannello si chiude. */
+/** Disclosure with a non-modal dialog: focus is not trapped and the panel closes when focus leaves. */
 const Popover = React.forwardRef<HTMLButtonElement, PopoverProps>(
   ({ label, children, className, contentClassName, id, onClick, ...props }, ref) => {
     const generatedId = useId();

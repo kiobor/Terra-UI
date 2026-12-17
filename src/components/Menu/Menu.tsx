@@ -15,7 +15,7 @@ interface MenuProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   items: MenuItem[];
 }
 
-/** Menu button secondo il pattern WAI-ARIA, con roving tabindex sulle voci. */
+/** Menu button following the WAI-ARIA pattern, with roving tabindex on the items. */
 const Menu = React.forwardRef<HTMLButtonElement, MenuProps>(
   ({ label, items, className, id, onClick, onKeyDown, ...props }, ref) => {
     const generatedId = useId();

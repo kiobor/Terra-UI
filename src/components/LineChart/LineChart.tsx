@@ -3,15 +3,15 @@ import { cn } from "../../lib/cn";
 
 interface LineChartDatum {
   label: string;
-  /** Valore non negativo. */
+  /** Non-negative value. */
   value: number;
 }
 
 interface LineChartProps extends React.HTMLAttributes<HTMLElement> {
   title: string;
-  /** Il messaggio del grafico in una frase: è l'alternativa testuale principale. */
+  /** The chart's message in one sentence: it is the main text alternative. */
   summary: string;
-  /** Punti in ordine, una sola serie. */
+  /** Points in order, a single series. */
   data: LineChartDatum[];
   categoryLabel: string;
   valueLabel: string;
@@ -22,7 +22,7 @@ const WIDTH = 400;
 const HEIGHT = 140;
 const PAD = 24;
 
-/** Linea su una serie con riepilogo testuale e tabella dei dati. */
+/** Single-series line with a text summary and a data table. */
 const LineChart = React.forwardRef<HTMLElement, LineChartProps>(
   (
     {

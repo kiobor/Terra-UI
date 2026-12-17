@@ -32,7 +32,7 @@ interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
   defaultValue: string;
   value?: string;
   onValueChange?: (value: string) => void;
-  /** "automatic" attiva il tab appena riceve il focus con le frecce. */
+  /** "automatic" activates a tab as soon as arrow keys focus it. */
   activationMode?: "manual" | "automatic";
 }
 

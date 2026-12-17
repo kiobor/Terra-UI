@@ -45,14 +45,14 @@ function Chevron({ path }: { path: string }) {
 }
 
 interface PaginationProps extends Omit<React.HTMLAttributes<HTMLElement>, "children"> {
-  /** Pagina corrente, a partire da 1. */
+  /** Current page, starting at 1. */
   page: number;
   pageCount: number;
   onPageChange: (page: number) => void;
   previousLabel?: string;
   nextLabel?: string;
   pageLabel?: (page: number) => string;
-  /** Testo per gli screen reader al posto dei puntini. */
+  /** Screen reader text replacing the ellipsis. */
   morePagesLabel?: string;
 }
 

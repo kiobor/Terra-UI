@@ -10,7 +10,7 @@ type ProgressProps = Omit<
   "children" | "aria-label" | "aria-labelledby"
 > &
   ProgressName & {
-    /** Senza valore la barra è indeterminata. */
+    /** Without a value the bar is indeterminate. */
     value?: number;
     max?: number;
   };

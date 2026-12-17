@@ -12,9 +12,9 @@ const integer = new Intl.NumberFormat("en-US");
 interface CostMeterProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
   tokens: number;
   cost: number;
-  /** Limite di spesa, nella stessa valuta di cost. */
+  /** Spending limit, in the same currency as cost. */
   budget?: number;
-  /** Frazione del budget da cui compare l'avviso. */
+  /** Fraction of the budget at which the warning appears. */
   warningThreshold?: number;
   label?: string;
   tokensLabel?: string;
@@ -24,7 +24,7 @@ interface CostMeterProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "chi
   reachedLabel?: string;
   formatTokens?: (tokens: number) => string;
   formatCost?: (cost: number) => string;
-  /** Riceve costo e budget già formattati. */
+  /** Receives the cost and budget already formatted. */
   formatBudget?: (cost: string, budget: string) => string;
 }
 
