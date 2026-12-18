@@ -6,7 +6,7 @@ Da compilare a mano: i test automatici non la sostituiscono. Passi da seguire co
 |---|---|---|---|---|
 | Combobox | Nome, stato aperto/chiuso, opzione attiva, numero di risultati, opzione disabilitata | da fare | da fare | |
 | Menu | Nome del bottone, menu aperto/chiuso, voce attiva, voce disabilitata | da fare | da fare | |
-| Modal | Titolo e descrizione all'apertura, focus alla chiusura | da fare | da fare | |
+| Modal | Titolo e descrizione all'apertura, focus alla chiusura | da fare | ok | 2026-12-18, Orca 51.2 e Firefox, Storybook: titolo e descrizione, focus nella finestra, Escape |
 | Tabs | Nome del tab, posizione, selezionato, contenuto del pannello | da fare | da fare | |
 | DataTable | Didascalia, intestazioni, direzione di ordinamento, righe selezionate | da fare | ok | 2026-12-18, Orca 51.2 e Firefox, Storybook: didascalia, intestazioni, ordinamento, link, selezione righe |
 | BarChart | Titolo, riepilogo, apertura e lettura della tabella | da fare | da fare | |
