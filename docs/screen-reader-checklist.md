@@ -8,7 +8,7 @@ Da compilare a mano: i test automatici non la sostituiscono. Passi da seguire co
 | Menu | Nome del bottone, menu aperto/chiuso, voce attiva, voce disabilitata | da fare | da fare | |
 | Modal | Titolo e descrizione all'apertura, focus alla chiusura | da fare | da fare | |
 | Tabs | Nome del tab, posizione, selezionato, contenuto del pannello | da fare | da fare | |
-| DataTable | Didascalia, intestazioni, direzione di ordinamento, righe selezionate | da fare | da fare | |
+| DataTable | Didascalia, intestazioni, direzione di ordinamento, righe selezionate | da fare | ok | 2026-12-18, Orca 51.2 e Firefox, Storybook: didascalia, intestazioni, ordinamento, link, selezione righe |
 | BarChart | Titolo, riepilogo, apertura e lettura della tabella | da fare | da fare | |
 | LineChart | Titolo, riepilogo, apertura e lettura della tabella; il disegno non deve essere letto | da fare | da fare | |
 | Accordion | Stato espanso, intestazione, regione | da fare | da fare | |
