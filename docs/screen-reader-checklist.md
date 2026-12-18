@@ -24,7 +24,7 @@ Da compilare a mano: i test automatici non la sostituiscono. Passi da seguire co
 | StatTile | Etichetta letta insieme al valore e al contesto, non come frammenti scollegati | da fare | da fare | |
 | Checkbox | Nome, stato selezionato, non selezionato, parziale e disabilitato | da fare | da fare | |
 | Drawer | Titolo e descrizione all'apertura, sfondo non esplorabile, focus alla chiusura | da fare | da fare | |
-| Field | Etichetta, obbligatorio, suggerimento, non valido; annuncio dell'errore quando compare, senza doppioni | da fare | da fare | |
+| Field | Etichetta, obbligatorio, suggerimento, non valido; annuncio dell'errore quando compare, senza doppioni | da fare | ok | 2026-12-18, Orca 51.2 e Firefox, Storybook: etichetta, obbligatorio, suggerimento, non valido, errore annunciato una volta |
 | Input | Nome, tipo, valore, non valido | da fare | da fare | |
 | Label | Nome del controllo collegato, asterisco non letto, obbligatorietà annunciata dal controllo | da fare | da fare | |
 | Pagination | Nome della navigazione, pagina corrente, controllo non disponibile agli estremi, ellissi, cosa si sente dopo il cambio pagina | da fare | da fare | |
