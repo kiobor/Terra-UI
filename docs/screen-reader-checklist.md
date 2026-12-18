@@ -7,7 +7,7 @@ Da compilare a mano: i test automatici non la sostituiscono. Passi da seguire co
 | Combobox | Nome, stato aperto/chiuso, opzione attiva, numero di risultati, opzione disabilitata | da fare | da fare | |
 | Menu | Nome del bottone, menu aperto/chiuso, voce attiva, voce disabilitata | da fare | da fare | |
 | Modal | Titolo e descrizione all'apertura, focus alla chiusura | da fare | ok | 2026-12-18, Orca 51.2 e Firefox, Storybook: titolo e descrizione, focus nella finestra, Escape |
-| Tabs | Nome del tab, posizione, selezionato, contenuto del pannello | da fare | da fare | |
+| Tabs | Nome del tab, posizione, selezionato, contenuto del pannello | da fare | ok | 2026-12-18, Orca 51.2 e Firefox, Storybook: nome, posizione, selezionata, frecce, contenuto del pannello |
 | DataTable | Didascalia, intestazioni, direzione di ordinamento, righe selezionate | da fare | ok | 2026-12-18, Orca 51.2 e Firefox, Storybook: didascalia, intestazioni, ordinamento, link, selezione righe |
 | BarChart | Titolo, riepilogo, apertura e lettura della tabella | da fare | da fare | |
 | LineChart | Titolo, riepilogo, apertura e lettura della tabella; il disegno non deve essere letto | da fare | da fare | |
@@ -31,7 +31,7 @@ Da compilare a mano: i test automatici non la sostituiscono. Passi da seguire co
 | Popover | Stato aperto/chiuso del bottone, nome del dialogo, raggiungibilità del contenuto, focus dopo Escape | da fare | da fare | |
 | Progress | Nome, valore e massimo, stato indeterminato, aggiornamenti | da fare | da fare | |
 | RadioGroup | Nome del gruppo, opzione, posizione, selezione, disabilitata, obbligatorio | da fare | da fare | |
-| Select | Nome, valore corrente, opzioni, non valido | da fare | da fare | |
+| Select | Nome, valore corrente, opzioni, non valido | da fare | ok | 2026-12-18, Orca 51.2 e Firefox, Storybook: nome, valore, opzioni, non valido |
 | Skeleton | Nessun annuncio né elemento raggiungibile | da fare | da fare | |
 | Spinner | Annuncio del testo di caricamento quando compare | da fare | da fare | |
 | Switch | Nome, ruolo di interruttore, stato attivo/disattivo dopo Spazio e Invio, disabilitato | da fare | da fare | |
