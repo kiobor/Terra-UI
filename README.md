@@ -82,7 +82,7 @@ Evidence per component, with known gaps: [docs/accessibility.md](docs/accessibil
 
 - 35 React components
 - Automated checks: vitest-axe, Storybook a11y and Playwright keyboard tests
-- Manual screen reader checks: see [checklist](docs/screen-reader-checklist.md) (not completed yet)
+- Manual screen reader checks: see [checklist](docs/screen-reader-checklist.md) (Orca on Linux done; NVDA not yet)
 - Built with Tailwind CSS 4 + CVA
 - Full TypeScript support
 - Light and dark themes from layered design tokens, WCAG contrast checked at build time

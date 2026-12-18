@@ -300,7 +300,7 @@ Questo documento **non è una dichiarazione di conformità**. Riporta ciò che i
 
 ## Pattern per interfacce AI
 
-Cinque componenti solo di presentazione. Evidenza comune: test unitari con vitest-axe nella cartella di ciascuno, E-ALL (axe e reflow a 320 px nei due temi). Nessuna prova con screen reader.
+Cinque componenti solo di presentazione. Evidenza comune: test unitari con vitest-axe nella cartella di ciascuno, E-ALL (axe e reflow a 320 px nei due temi). Provati con Orca (vedi la checklist), non con NVDA.
 
 | Componente | Struttura e comportamento | Criteri | Limiti |
 |---|---|---|---|
@@ -312,7 +312,7 @@ Cinque componenti solo di presentazione. Evidenza comune: test unitari con vites
 
 ## Non verificato
 
-- **Screen reader**: `docs/screen-reader-checklist.md` non è compilata. Solo una persona può compilarla, con NVDA e Orca. Nessun test di questo repository dimostra cosa viene effettivamente annunciato.
+- **Screen reader**: in `docs/screen-reader-checklist.md` la colonna Orca è compilata, quella NVDA no. Solo una persona può compilarla. Nessun test di questo repository dimostra cosa viene effettivamente annunciato.
 - Controllo manuale completo da tastiera in browser diversi da Chromium (Firefox, Safari), dispositivi touch, controllo vocale.
 - Zoom, spaziatura del testo, orientamento. Forced colors e movimento ridotto oltre ai casi di E-RB, e mai a mano su un sistema reale.
 - Contenuti e composizioni dell'applicazione finale: titoli, ordine di lettura, lingua, landmark, messaggi d'errore.
