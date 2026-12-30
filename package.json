@@ -1,6 +1,6 @@
 {
   "name": "terra-ui-react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "An accessible React design system with Tailwind CSS",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -76,7 +76,7 @@
   "author": "kiobor",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kiobor/Terra-UI"
+    "url": "git+https://github.com/kiobor/Terra-UI.git"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -120,5 +120,9 @@
     "typescript": "^5.9.3",
     "vitest": "^4.1.11",
     "vitest-axe": "^0.1.0"
+  },
+  "homepage": "https://kiobor.github.io/Terra-UI/",
+  "bugs": {
+    "url": "https://github.com/kiobor/Terra-UI/issues"
   }
 }

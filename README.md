@@ -2,18 +2,24 @@
 
 An accessible, open-source React design system built with Tailwind CSS.
 
+[![npm version](https://img.shields.io/npm/v/terra-ui-react)](https://www.npmjs.com/package/terra-ui-react)
+
 **[Try the components in Storybook](https://kiobor.github.io/Terra-UI/)**
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.png">
-  <img alt="Terra UI components together: a settings form, an approval request from an AI agent, two figures, a bar chart and a success message." src="docs/images/overview-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kiobor/Terra-UI/main/docs/images/overview-dark.png">
+  <img alt="Terra UI components together: a settings form, an approval request from an AI agent, two figures, a bar chart and a success message." src="https://raw.githubusercontent.com/kiobor/Terra-UI/main/docs/images/overview-light.png">
 </picture>
 
 License: [MIT](LICENSE)
 
 ## Installation
 
-The package is not published on npm yet. Clone the repository and run `npm install && npm run build`.
+```bash
+npm install terra-ui-react
+```
+
+It needs React 18 or later. Until 1.0, minor versions may change the API: see the [changelog](CHANGELOG.md).
 
 ## Quick Start
 
@@ -44,22 +50,22 @@ Fonts are not bundled: load Instrument Sans, Bricolage Grotesque and JetBrains M
 ### Forms
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/forms-dark.png">
-  <img alt="A contact form with an error under the email field, next to a preferences form with selects, radio buttons, a checkbox and a switch." src="docs/images/forms-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kiobor/Terra-UI/main/docs/images/forms-dark.png">
+  <img alt="A contact form with an error under the email field, next to a preferences form with selects, radio buttons, a checkbox and a switch." src="https://raw.githubusercontent.com/kiobor/Terra-UI/main/docs/images/forms-light.png">
 </picture>
 
 ### Data
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/data-dark.png">
-  <img alt="A sortable table of sample projects with status badges, two figures, a line chart with a text summary and a success message." src="docs/images/data-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kiobor/Terra-UI/main/docs/images/data-dark.png">
+  <img alt="A sortable table of sample projects with status badges, two figures, a line chart with a text summary and a success message." src="https://raw.githubusercontent.com/kiobor/Terra-UI/main/docs/images/data-light.png">
 </picture>
 
 ### AI interfaces
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/ai-dark.png">
-  <img alt="An approval request before publishing, a response being generated with a stop button, two tool calls with their status, and a cost meter close to its budget." src="docs/images/ai-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kiobor/Terra-UI/main/docs/images/ai-dark.png">
+  <img alt="An approval request before publishing, a response being generated with a stop button, two tool calls with their status, and a cost meter close to its budget." src="https://raw.githubusercontent.com/kiobor/Terra-UI/main/docs/images/ai-light.png">
 </picture>
 
 ## Components
