@@ -9,6 +9,7 @@
   --terra-palette-calce-500: #827164;
   --terra-palette-calce-600: #625348;
   --terra-palette-calce-700: #483c34;
+  --terra-palette-notte-400: #8c7a6d;
   --terra-palette-notte-600: #5c4a3f;
   --terra-palette-notte-700: #44352c;
   --terra-palette-notte-800: #2f231d;
@@ -88,7 +89,7 @@
     --terra-color-foreground: var(--terra-palette-calce-100);
     --terra-color-muted-foreground: var(--terra-palette-calce-300);
     --terra-color-border: var(--terra-palette-notte-700);
-    --terra-color-border-strong: var(--terra-palette-calce-500);
+    --terra-color-border-strong: var(--terra-palette-notte-400);
     --terra-color-primary: var(--terra-palette-terracotta-300);
     --terra-color-primary-hover: var(--terra-palette-terracotta-200);
     --terra-color-primary-foreground: var(--terra-palette-notte-950);
@@ -149,7 +150,7 @@
   --terra-color-foreground: var(--terra-palette-calce-100);
   --terra-color-muted-foreground: var(--terra-palette-calce-300);
   --terra-color-border: var(--terra-palette-notte-700);
-  --terra-color-border-strong: var(--terra-palette-calce-500);
+  --terra-color-border-strong: var(--terra-palette-notte-400);
   --terra-color-primary: var(--terra-palette-terracotta-300);
   --terra-color-primary-hover: var(--terra-palette-terracotta-200);
   --terra-color-primary-foreground: var(--terra-palette-notte-950);

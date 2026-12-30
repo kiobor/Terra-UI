@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { axe } from "vitest-axe";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Popover } from "./Popover";
 import { Modal } from "../Modal";
@@ -46,9 +46,23 @@ describe("Popover", () => {
     await user.click(trigger);
     await user.tab();
     expect(screen.getByRole("button", { name: "Inside" })).toHaveFocus();
+    let expanded: string | null = null;
+    trigger.addEventListener("focus", () => (expanded = trigger.getAttribute("aria-expanded")));
     await user.keyboard("{Escape}");
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(trigger).toHaveFocus();
+    expect(expanded).toBe("false");
+  });
+
+  it("does not pull focus back when it leaves right after Escape", async () => {
+    const { user, trigger } = setup();
+    await user.click(trigger);
+    await user.tab();
+    await user.keyboard("{Escape}");
+    await user.tab();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Outside" })).toHaveFocus();
   });
 
   it("closes on outside click without stealing focus", async () => {
@@ -212,7 +226,7 @@ describe("Popover with portals", () => {
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("button", { name: "Open modal" })).toHaveFocus();
     await user.keyboard("{Escape}");
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 
   it("handles a plain portal as its own content, and still closes outside", async () => {
@@ -223,7 +237,7 @@ describe("Popover with portals", () => {
     await user.click(screen.getByRole("button", { name: "Floating" }));
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     await user.keyboard("{Escape}");
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(trigger).toHaveFocus();
     await user.click(trigger);
     await user.click(screen.getByRole("button", { name: "Outside" }));

@@ -129,15 +129,22 @@ describe("Toast variants", () => {
     renderMany(variant);
     fireEvent.click(screen.getByRole("button", { name: "Add" }));
     expect(screen.getByText(`${label}:`)).toHaveClass("sr-only");
-    const toast = screen.getByRole(variant === "error" ? "alert" : "status");
+    const toast = screen.getByRole("region").firstElementChild!;
     expect(toast.querySelector(":scope > svg")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("announces errors through a single live region, without a nested alert", () => {
+    renderMany("error");
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByRole("region").firstElementChild).toHaveAttribute("aria-live", "assertive");
   });
 
   it("uses a different icon for each type", () => {
     const paths = (["success", "error", "warning", "info"] as const).map((variant) => {
       const view = renderMany(variant);
       fireEvent.click(screen.getByRole("button", { name: "Add" }));
-      const d = document.querySelector("[role] > svg path")?.getAttribute("d");
+      const d = document.querySelector("[role=region] > * > svg path")?.getAttribute("d");
       view.unmount();
       return d;
     });

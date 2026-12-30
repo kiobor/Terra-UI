@@ -39,6 +39,7 @@
   "scripts": {
     "build": "rm -rf dist && tsup && node scripts/build-css.mjs && node scripts/check-dist.mjs && node scripts/check-treeshake.mjs",
     "dev": "tsup --watch",
+    "preview": "node scripts/preview.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",

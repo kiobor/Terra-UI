@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
 import { mergeRefs } from "../../lib/mergeRefs";
 import { buttonVariants } from "../Button";
@@ -25,6 +25,18 @@ const Menu = React.forwardRef<HTMLButtonElement, MenuProps>(
     // null: menu chiuso. Altrimenti l'indice della voce con il focus.
     const [activeIndex, setActiveIndex] = useState<number | null>(null);
     const open = activeIndex !== null;
+    // In chiusura: il menu è ancora nel DOM ma il bottone si dichiara già chiuso.
+    const [closing, setClosing] = useState(false);
+    const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+    const pendingAction = useRef<(() => void) | undefined>(undefined);
+    // L'azione scelta parte una volta sola, anche se la chiusura viene interrotta.
+    const settle = useCallback(() => {
+      clearTimeout(closeTimer.current);
+      const action = pendingAction.current;
+      pendingAction.current = undefined;
+      action?.();
+    }, []);
+    useEffect(() => settle, [settle]);
 
     const rootRef = useRef<HTMLDivElement>(null);
     const buttonRef = useRef<HTMLButtonElement | null>(null);
@@ -35,18 +47,32 @@ const Menu = React.forwardRef<HTMLButtonElement, MenuProps>(
       if (activeIndex !== null) itemRefs.current[activeIndex]?.focus();
     }, [activeIndex]);
 
+    const dismiss = useCallback(() => {
+      setClosing(false);
+      setActiveIndex(null);
+      settle();
+    }, [settle]);
+
     useEffect(() => {
       if (!open) return;
       const onPointerDown = (e: Event) => {
-        if (!rootRef.current?.contains(e.target as Node)) setActiveIndex(null);
+        if (!rootRef.current?.contains(e.target as Node)) dismiss();
       };
       document.addEventListener("pointerdown", onPointerDown);
       return () => document.removeEventListener("pointerdown", onPointerDown);
-    }, [open]);
+    }, [open, dismiss]);
 
     const close = () => {
       buttonRef.current?.focus();
-      setActiveIndex(null);
+      dismiss();
+    };
+
+    // Firefox passa aria-expanded a NVDA in ritardo: con il focus immediato il bottone è letto ancora «espanso».
+    const closeAnnounced = (action?: () => void) => {
+      if (closing) return;
+      setClosing(true);
+      pendingAction.current = action;
+      closeTimer.current = setTimeout(close, 50);
     };
 
     const handleMenuKeyDown = (e: React.KeyboardEvent) => {
@@ -61,7 +87,7 @@ const Menu = React.forwardRef<HTMLButtonElement, MenuProps>(
       if (e.key === "Escape") {
         e.preventDefault();
         e.stopPropagation();
-        close();
+        closeAnnounced();
         return;
       }
 
@@ -84,7 +110,7 @@ const Menu = React.forwardRef<HTMLButtonElement, MenuProps>(
           ref={mergedRef}
           id={buttonId}
           aria-haspopup="menu"
-          aria-expanded={open}
+          aria-expanded={open && !closing}
           aria-controls={open ? menuId : undefined}
           className={cn(buttonVariants({ variant: "secondary" }), className)}
           onClick={(e) => {
@@ -136,8 +162,7 @@ const Menu = React.forwardRef<HTMLButtonElement, MenuProps>(
                 )}
                 onClick={() => {
                   if (item.disabled) return;
-                  close();
-                  item.onSelect();
+                  closeAnnounced(item.onSelect);
                 }}
               >
                 {item.label}

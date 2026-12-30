@@ -48,6 +48,8 @@ function ToastItem({
     <Toast
       {...options}
       id={id}
+      // La regione annuncia già il contenuto: con role="alert" l'errore verrebbe letto due volte.
+      {...(entry.variant === "error" && { role: undefined, "aria-live": "assertive" })}
       dismissLabel={dismissLabel}
       typeLabel={typeLabel}
       onDismiss={(e) => onClose(id, e?.detail === 0)}

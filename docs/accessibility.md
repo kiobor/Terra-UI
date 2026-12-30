@@ -124,12 +124,12 @@ Questo documento **non è una dichiarazione di conformità**. Riporta ciò che i
 - **Pattern**: `label` nativa collegata al figlio; suggerimento ed errore in `aria-describedby`; `aria-invalid`, `required`; regione `aria-live="polite"` sempre presente.
 - **Tastiera**: quella del controllo figlio.
 - **Criteri**: 1.3.1, 3.3.1, 3.3.2, 4.1.3.
-- **Evidenza**: unitari `labels its child control`, `describes the control with hint and error, keeping existing descriptions`, `announces errors through a live region that exists before the error` (controlla il DOM, non l'annuncio), `marks the control as required`, `preserves the child's own required and invalid state`, `has no accessibility violations`. Token: `destructive` e `muted-foreground` su `background`/`surface`.
-- **Limiti**: il figlio deve inoltrare `id`, `required` e gli attributi ARIA a un controllo etichettabile. L'errore non cambia da solo il bordo del controllo. Nessun riepilogo errori né spostamento del focus.
+- **Evidenza**: unitari `labels its child control`, `describes the control with hint and error, keeping existing descriptions`, `announces errors through a live region that exists before the error` (controlla il DOM, non l'annuncio), `marks the control as required`, `preserves the child's own required and invalid state`, `has no accessibility violations`. E-RB `form with several errors: focus, error border and recovery`. Token: `destructive` e `muted-foreground` su `background`/`surface`.
+- **Limiti**: il figlio deve inoltrare `id`, `required` e gli attributi ARIA a un controllo etichettabile. Nessun riepilogo errori; lo spostamento del focus sul primo errore spetta al form (esempio nella storia `Several Errors`, provata con Orca e NVDA). Con `required`, NVDA e Firefox leggono «voce non valida» anche prima dell'invio: lo stato viene dal browser e `aria-invalid="false"` non lo cambia; `aria-required` lo eviterebbe, ma toglierebbe la validazione nativa.
 
 ### Input
 
-- **Pattern**: `input` nativo; `variant="error"` imposta `aria-invalid`.
+- **Pattern**: `input` nativo; `variant="error"` imposta `aria-invalid`, e `aria-invalid` da solo basta per il bordo d'errore.
 - **Tastiera**: nativa.
 - **Criteri**: 1.3.5, 1.4.3, 1.4.11, 2.4.7, 3.3.1, 3.3.2.
 - **Evidenza**: unitari `exposes the error variant to assistive technology`, `has no accessibility violations`. Token: `foreground` e `muted-foreground` su `surface`, `border-strong` e `ring` su `surface`/`background`.
@@ -156,8 +156,8 @@ Questo documento **non è una dichiarazione di conformità**. Riporta ciò che i
 - **Pattern**: WAI-ARIA Menu Button con roving `tabindex`; `aria-haspopup`, `aria-expanded`, `role="menu"`/`menuitem`, `aria-disabled`.
 - **Tastiera**: sul bottone Invio e Spazio (nativi) e Freccia giù aprono sulla prima voce, Freccia su sull'ultima; nel menu frecce cicliche, Home, End; Invio/Spazio attivano (nativi); Escape chiude e riporta il focus; Tab chiude e prosegue. Nessuna ricerca per iniziale.
 - **Criteri**: 2.1.1, 2.1.2, 2.4.3, 2.4.7, 4.1.2.
-- **Evidenza**: unitari `exposes the popup state on the button`, `opens with %j and focuses %s`, `moves with arrows, Home and End, including disabled items`, `does not activate a disabled item`, `selects with Enter, closes and returns focus`, `closes with Escape and returns focus, even with every item disabled`, `closes with Tab and moves to the next control`, `closes on outside click without taking focus back`, `has no accessibility violations, closed and open`. E-KB `menu: open from the keyboard, select, Escape and Tab`. E-OV `menu--default open`.
-- **Limiti**: voci su una riga (`whitespace-nowrap`) senza posizionamento anticollisione: etichette lunghe non verificate. La chiusura dipende da tasti e puntatore, non dalla perdita del focus.
+- **Evidenza**: unitari `exposes the popup state on the button`, `opens with %j and focuses %s`, `moves with arrows, Home and End, including disabled items`, `does not activate a disabled item`, `selects with Enter, closes and returns focus`, `closes with Escape and returns focus, even with every item disabled`, `is already collapsed when %s returns the focus`, `still runs the chosen action when Tab or unmount interrupts the closing`, `closes with Tab and moves to the next control`, `closes on outside click without taking focus back`, `has no accessibility violations, closed and open`. E-KB `menu: open from the keyboard, select, Escape and Tab`. E-OV `menu--default open`.
+- **Limiti**: voci su una riga (`whitespace-nowrap`) senza posizionamento anticollisione: etichette lunghe non verificate. La chiusura dipende da tasti e puntatore, non dalla perdita del focus. Con Escape e con la scelta di una voce il focus torna al bottone, e `onSelect` parte, dopo 50 ms: senza attesa NVDA con Firefox legge il bottone ancora «espanso». Con Tab la chiusura resta immediata.
 
 ### Modal
 
@@ -180,8 +180,8 @@ Questo documento **non è una dichiarazione di conformità**. Riporta ciò che i
 - **Pattern**: bottone di disclosure con `role="dialog"` non modale, nominato dal bottone.
 - **Tastiera**: Invio/Spazio (nativi) aprono e chiudono; il focus resta sul bottone; Tab entra nel pannello; Escape chiude e riporta il focus; uscire con il focus chiude.
 - **Criteri**: 1.4.10, 2.1.1, 2.1.2, 2.4.3, 2.4.11, 4.1.2.
-- **Evidenza**: unitari `toggles a non-modal dialog and exposes its state`, `closes with Escape from inside and returns focus`, `closes on outside click without stealing focus`, `closes when focus leaves, forwards or backwards`, `closes only itself with Escape inside a Modal`, `shifts the panel to stay inside a narrow viewport` (misure simulate), `has no accessibility violations, closed and open`. E-OV `popover--default`, `popover--near-right-edge`.
-- **Limiti**: posizione calcolata solo all'apertura e solo in orizzontale (commento `shortcut:` nel sorgente).
+- **Evidenza**: unitari `toggles a non-modal dialog and exposes its state`, `closes with Escape from inside and returns focus`, `closes on outside click without stealing focus`, `closes when focus leaves, forwards or backwards`, `does not pull focus back when it leaves right after Escape`, `closes only itself with Escape inside a Modal`, `shifts the panel to stay inside a narrow viewport` (misure simulate), `has no accessibility violations, closed and open`. E-OV `popover--default`, `popover--near-right-edge`.
+- **Limiti**: con Escape dall'interno il focus torna al bottone dopo 50 ms, come in Menu, perché NVDA con Firefox non lo legga ancora «espanso». Posizione calcolata solo all'apertura e solo in orizzontale (commento `shortcut:` nel sorgente).
 
 ### Progress
 
@@ -189,7 +189,7 @@ Questo documento **non è una dichiarazione di conformità**. Riporta ciò che i
 - **Tastiera**: nessuna interazione.
 - **Criteri**: 1.1.1, 1.4.11, 2.2.2, 4.1.2.
 - **Evidenza**: unitari `exposes name and value`, `clamps %s`, `is indeterminate when value is %s`, `has no accessibility violations`. Token: `primary` su `muted`; `border-strong` su `background`/`surface`.
-- **Limiti**: nessun annuncio automatico di avanzamento o completamento. `border-strong` su `muted` non è tra le coppie controllate. Stato indeterminato (righe pulsanti) senza comando di pausa. Resa in forced colors non testata.
+- **Limiti**: nessun annuncio automatico di avanzamento o completamento. Stato indeterminato (righe pulsanti) senza comando di pausa. Resa in forced colors non testata.
 
 ### RadioGroup
 
@@ -201,11 +201,11 @@ Questo documento **non è una dichiarazione di conformità**. Riporta ciò che i
 
 ### Select
 
-- **Pattern**: `select` nativo; `variant="error"` imposta `aria-invalid`.
+- **Pattern**: `select` nativo; `variant="error"` imposta `aria-invalid`, e `aria-invalid` da solo basta per il bordo d'errore.
 - **Tastiera**: nativa.
 - **Criteri**: 1.3.1, 1.4.11, 2.1.1, 2.4.7, 3.3.1, 3.3.2.
 - **Evidenza**: unitario `has no accessibility violations`. Token: `foreground`, `border-strong`, `ring` su `surface`.
-- **Limiti**: nessun test su `aria-invalid`. La freccia è un'immagine con colore fisso `#737b6e`, fuori dal controllo dei token e non verificata in forced colors. Errore distinto solo per colore senza testo associato.
+- **Limiti**: la freccia è un'immagine con colore fisso `#827164`, fuori dal controllo dei token e non verificata in forced colors. Errore distinto solo per colore senza testo associato.
 
 ### Skeleton
 
@@ -217,11 +217,11 @@ Questo documento **non è una dichiarazione di conformità**. Riporta ciò che i
 
 ### Spinner
 
-- **Pattern**: `role="status"` con testo `sr-only` (predefinito "Loading", sostituibile con `label`); icona `aria-hidden`.
+- **Pattern**: `role="status"` con testo `sr-only` (predefinito "Loading", sostituibile con `label`); icona `aria-hidden`. Il testo entra 300 ms dopo la regione, così l'inserimento viene annunciato.
 - **Tastiera**: nessuna interazione.
 - **Criteri**: 1.1.1, 2.2.2, 4.1.3.
-- **Evidenza**: unitari `renders with status role`, `announces a default label that can be replaced` (controlla il testo, non l'annuncio), `has no accessibility violations`.
-- **Limiti**: la regione viene inserita insieme al testo: l'annuncio non è garantito. Resta animato con reduced motion per scelta.
+- **Evidenza**: unitari `renders with status role`, `fills the region after it exists, with a default label that can be replaced` (controlla il testo, non l'annuncio), `has no accessibility violations`.
+- **Limiti**: senza JavaScript il testo manca. Resta animato con reduced motion per scelta.
 
 ### StatTile
 
@@ -249,19 +249,19 @@ Questo documento **non è una dichiarazione di conformità**. Riporta ciò che i
 
 ### Textarea
 
-- **Pattern**: `textarea` nativa; `variant="error"` imposta `aria-invalid`.
+- **Pattern**: `textarea` nativa; `variant="error"` imposta `aria-invalid`, e `aria-invalid` da solo basta per il bordo d'errore.
 - **Tastiera**: nativa.
 - **Criteri**: 1.4.11, 2.4.7, 3.3.1, 3.3.2.
 - **Evidenza**: unitario `has no accessibility violations`. Token: come Input.
-- **Limiti**: nessun test su `aria-invalid`; etichetta e testo d'errore esterni.
+- **Limiti**: etichetta e testo d'errore esterni.
 
 ### Toast
 
-- **Pattern**: regione con nome (predefinito "Notifications") e `aria-live="polite"` presente dall'avvio; ogni messaggio ha `role="status"`, o `role="alert"` se `error`. Le varianti diverse da `default` hanno un'icona decorativa di forma diversa e il tipo in testo `sr-only`.
+- **Pattern**: regione con nome (predefinito "Notifications") e `aria-live="polite"` presente dall'avvio; ogni messaggio ha `role="status"`; gli errori non hanno ruolo ma `aria-live="assertive"`, perché `role="alert"` dentro la regione era letto due volte da NVDA. `Toast` usato da solo mantiene `role="alert"`. Le varianti diverse da `default` hanno un'icona decorativa di forma diversa e il tipo in testo `sr-only`.
 - **Tastiera**: Tab fino al bottone di chiusura, Invio/Spazio nativi. Chiudendo con il focus sul bottone, il focus passa a un altro toast, oppure torna all'elemento da cui era entrato nella regione, oppure resta sulla regione. Nessuna scorciatoia né Escape.
 - **Criteri**: 1.4.1, 2.1.1, 2.2.1, 2.4.3, 2.5.8, 4.1.3.
-- **Evidenza**: unitari `has role status for non-error toasts`, `has the live region in the page before any toast`, `does not expire while it has %s` (puntatore e focus), `auto-dismisses after duration`, `with duration %s persists: %s` (errori), `moves to another toast, then back where it came from`, `falls back to the region when there is nowhere to return`, `names the %s type with text and a decorative icon`, `uses a different icon for each type`, `lets the provider replace region, dismiss and type texts`, `keeps the default type word for variants not replaced`, `lets a standalone Toast replace its texts`, `has no accessibility violations`. Token: `foreground` e il colore dell'icona sui fondi `*-subtle`. E-ALL vede solo il bottone che genera la notifica.
-- **Limiti**: i messaggi non di errore scadono dopo 5 s, durata regolabile solo da chi chiama (2.2.1 da valutare); gli errori restano finché non vengono chiusi, salvo `duration` esplicita. Ruoli live annidati: effetto sugli screen reader non verificato. Bottone di chiusura con icona da 16 px senza padding. Testi predefiniti in inglese, sostituibili (`regionLabel`, `dismissLabel` e `typeLabels` su `ToastProvider`; `dismissLabel` e `typeLabel` su `Toast`).
+- **Evidenza**: unitari `has role status for non-error toasts`, `has the live region in the page before any toast`, `does not expire while it has %s` (puntatore e focus), `auto-dismisses after duration`, `with duration %s persists: %s` (errori), `moves to another toast, then back where it came from`, `falls back to the region when there is nowhere to return`, `names the %s type with text and a decorative icon`, `announces errors through a single live region, without a nested alert`, `uses a different icon for each type`, `lets the provider replace region, dismiss and type texts`, `keeps the default type word for variants not replaced`, `lets a standalone Toast replace its texts`, `has no accessibility violations`. Token: `foreground` e il colore dell'icona sui fondi `*-subtle`. E-ALL vede solo il bottone che genera la notifica.
+- **Limiti**: i messaggi non di errore scadono dopo 5 s, durata regolabile solo da chi chiama (2.2.1 da valutare); gli errori restano finché non vengono chiusi, salvo `duration` esplicita. Regioni live annidate: lette una volta da NVDA e da Orca. Bottone di chiusura con icona da 16 px senza padding. Testi predefiniti in inglese, sostituibili (`regionLabel`, `dismissLabel` e `typeLabels` su `ToastProvider`; `dismissLabel` e `typeLabel` su `Toast`).
 
 ### Tooltip
 
@@ -276,8 +276,8 @@ Questo documento **non è una dichiarazione di conformità**. Riporta ciò che i
 ### Temi
 
 - Chiaro e scuro da `src/tokens/tokens.json`, attivati da `data-theme` o da `prefers-color-scheme`.
-- Evidenza: Token (testo a 4,5:1; `border-strong` e `ring` a 3:1 su `background` e `surface`), E-ALL in entrambi i temi, E-OV in entrambi i temi.
-- Limiti: E-KB gira solo nel tema predefinito. L'attivazione tramite `prefers-color-scheme` è provata solo come CSS generato (`emits light and dark values and keeps palette references`), non in browser. Non controllati: `ring` e `border-strong` su `muted` e sui fondi `*-subtle`, colori con opacità, stati hover non elencati.
+- Evidenza: Token (testo a 4,5:1; `border-strong` e `ring` a 3:1 su `background` e `surface`, `border-strong` anche su `muted` e sui fondi `*-subtle`), E-ALL in entrambi i temi, E-OV in entrambi i temi.
+- Limiti: E-KB gira solo nel tema predefinito. L'attivazione tramite `prefers-color-scheme` è provata solo come CSS generato (`emits light and dark values and keeps palette references`), non in browser. Non controllati: `ring` su `muted` e sui fondi `*-subtle`, colori con opacità, stati hover non elencati.
 
 ### Reflow a 320 px (1.4.10)
 

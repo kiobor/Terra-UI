@@ -2,6 +2,13 @@
 
 An accessible, open-source React design system built with Tailwind CSS.
 
+**[Try the components in Storybook](https://kiobor.github.io/Terra-UI/)**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.png">
+  <img alt="Terra UI components together: a settings form, an approval request from an AI agent, two figures, a bar chart and a success message." src="docs/images/overview-light.png">
+</picture>
+
 License: [MIT](LICENSE)
 
 ## Installation
@@ -31,6 +38,29 @@ Fonts are not bundled: load Instrument Sans, Bricolage Grotesque and JetBrains M
 - `terra-ui-react/styles.css` is a complete stylesheet for apps without Tailwind. It includes Tailwind's reset, `body` colors and font, and a global reduced-motion rule.
 - Apps already on Tailwind 4 should use `@import "tailwindcss"; @import "terra-ui-react/theme.css";` instead.
 - The package entry is a client module. In React Server Components, read tokens from `terra-ui-react/tokens`; the `*Variants` helpers can only be called from client components.
+
+## Preview
+
+### Forms
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/forms-dark.png">
+  <img alt="A contact form with an error under the email field, next to a preferences form with selects, radio buttons, a checkbox and a switch." src="docs/images/forms-light.png">
+</picture>
+
+### Data
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/data-dark.png">
+  <img alt="A sortable table of sample projects with status badges, two figures, a line chart with a text summary and a success message." src="docs/images/data-light.png">
+</picture>
+
+### AI interfaces
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/ai-dark.png">
+  <img alt="An approval request before publishing, a response being generated with a stop button, two tool calls with their status, and a cost meter close to its budget." src="docs/images/ai-light.png">
+</picture>
 
 ## Components
 
@@ -80,9 +110,9 @@ Evidence per component, with known gaps: [docs/accessibility.md](docs/accessibil
 
 ## Features
 
-- 35 React components
+- 37 React components
 - Automated checks: vitest-axe, Storybook a11y and Playwright keyboard tests
-- Manual screen reader checks: see [checklist](docs/screen-reader-checklist.md) (Orca on Linux done; NVDA not yet)
+- Manual screen reader checks: see [checklist](docs/screen-reader-checklist.md) (Orca on Linux, NVDA on Windows; known issues listed there)
 - Built with Tailwind CSS 4 + CVA
 - Full TypeScript support
 - Light and dark themes from layered design tokens, WCAG contrast checked at build time
@@ -91,7 +121,8 @@ Evidence per component, with known gaps: [docs/accessibility.md](docs/accessibil
 
 ## Documentation
 
-- Run `npm run storybook` locally
+- [Storybook online](https://kiobor.github.io/Terra-UI/), or `npm run storybook` locally
+- `npm run build && npm run preview` regenerates the images in this README
 
 ## Development
 

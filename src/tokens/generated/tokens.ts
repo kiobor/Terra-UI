@@ -9,6 +9,7 @@ export const tokens = {
   "palette.calce.500": "--terra-palette-calce-500",
   "palette.calce.600": "--terra-palette-calce-600",
   "palette.calce.700": "--terra-palette-calce-700",
+  "palette.notte.400": "--terra-palette-notte-400",
   "palette.notte.600": "--terra-palette-notte-600",
   "palette.notte.700": "--terra-palette-notte-700",
   "palette.notte.800": "--terra-palette-notte-800",

@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
 import { useIsomorphicLayoutEffect } from "../../lib/useIsomorphicLayoutEffect";
 import { mergeRefs } from "../../lib/mergeRefs";
@@ -20,6 +20,12 @@ const Popover = React.forwardRef<HTMLButtonElement, PopoverProps>(
     const buttonId = id ?? generatedId;
     const panelId = `${generatedId}-panel`;
     const [open, setOpen] = useState(false);
+    // In chiusura: il pannello è ancora nel DOM ma il bottone si dichiara già chiuso.
+    const [closing, setClosing] = useState(false);
+    const close = useCallback(() => {
+      setClosing(false);
+      setOpen(false);
+    }, []);
 
     const rootRef = useRef<HTMLDivElement>(null);
     const buttonRef = useRef<HTMLButtonElement | null>(null);
@@ -37,7 +43,7 @@ const Popover = React.forwardRef<HTMLButtonElement, PopoverProps>(
       // Non onBlur: dentro un portale si sa solo a focus arrivato, dopo gli handler di React.
       const closeIfOutside = (e: Event) => {
         if (e === insideEventRef.current || rootRef.current?.contains(e.target as Node)) return;
-        setOpen(false);
+        close();
       };
       document.addEventListener("pointerdown", closeIfOutside);
       document.addEventListener("focusin", closeIfOutside);
@@ -45,7 +51,17 @@ const Popover = React.forwardRef<HTMLButtonElement, PopoverProps>(
         document.removeEventListener("pointerdown", closeIfOutside);
         document.removeEventListener("focusin", closeIfOutside);
       };
-    }, [open]);
+    }, [open, close]);
+
+    // Come in Menu: Firefox passa aria-expanded a NVDA in ritardo, il focus deve arrivare dopo.
+    useEffect(() => {
+      if (!closing) return;
+      const timer = setTimeout(() => {
+        buttonRef.current?.focus();
+        close();
+      }, 50);
+      return () => clearTimeout(timer);
+    }, [closing, close]);
 
     // shortcut: posizione calcolata solo all'apertura e solo in orizzontale; per resize, scroll
     // o contenitori che ritagliano serve un posizionamento vero.
@@ -71,8 +87,8 @@ const Popover = React.forwardRef<HTMLButtonElement, PopoverProps>(
           if (!e.currentTarget.contains(target) && target.closest('[aria-modal="true"]')) return;
           e.preventDefault();
           e.stopPropagation();
-          buttonRef.current?.focus();
-          setOpen(false);
+          if (document.activeElement === buttonRef.current) close();
+          else setClosing(true);
         }}
       >
         <button
@@ -81,7 +97,7 @@ const Popover = React.forwardRef<HTMLButtonElement, PopoverProps>(
           ref={mergedRef}
           id={buttonId}
           aria-haspopup="dialog"
-          aria-expanded={open}
+          aria-expanded={open && !closing}
           aria-controls={open ? panelId : undefined}
           className={cn(buttonVariants({ variant: "secondary" }), className)}
           onClick={(e) => {
@@ -89,7 +105,8 @@ const Popover = React.forwardRef<HTMLButtonElement, PopoverProps>(
             if (e.defaultPrevented) return;
             // Safari non dà il focus ai bottoni cliccati: senza, Escape non arriverebbe.
             e.currentTarget.focus();
-            setOpen(!open);
+            if (open) close();
+            else setOpen(true);
           }}
         >
           {label}

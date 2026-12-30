@@ -54,3 +54,35 @@ test("drawer in the demo page: Tab stays inside and focus returns", async ({ pag
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
 });
+
+test("form with several errors: focus, error border and recovery", async ({ page }) => {
+  await open(page, "components-field--several-errors");
+  const email = page.getByRole("textbox", { name: "Email" });
+  const fields = [
+    email,
+    page.getByRole("combobox", { name: "Plan" }),
+    page.getByRole("textbox", { name: "Message" }),
+  ];
+  const borderColor = (field: (typeof fields)[number]) =>
+    field.evaluate((el) => getComputedStyle(el).borderColor);
+  const normal = await borderColor(email);
+
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(email).toBeFocused();
+  const errorColor = await page
+    .getByText("Choose a plan.")
+    .evaluate((el) => getComputedStyle(el).color);
+  for (const field of fields) {
+    await expect(field).toHaveAttribute("aria-invalid", "true");
+    await field.hover();
+    await expect(field).toHaveCSS("border-color", errorColor);
+  }
+
+  await email.fill("name@example.com");
+  await expect(email).not.toHaveAttribute("aria-invalid");
+  await expect(page.getByText("Enter an email address")).toHaveCount(0);
+  await expect(email).toHaveCSS("border-color", normal);
+
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(fields[1]).toBeFocused();
+});

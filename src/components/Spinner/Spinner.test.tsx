@@ -32,9 +32,10 @@ describe("Spinner", () => {
 });
 
 describe("Spinner name", () => {
-  it("announces a default label that can be replaced", () => {
+  it("fills the region after it exists, with a default label that can be replaced", async () => {
     const { rerender } = render(<Spinner />);
-    expect(screen.getByRole("status")).toHaveTextContent("Loading");
+    expect(screen.getByRole("status")).toHaveTextContent(/^$/);
+    expect(await screen.findByText("Loading")).toBeInTheDocument();
     rerender(<Spinner label="Saving" />);
     expect(screen.getByRole("status")).toHaveTextContent("Saving");
   });

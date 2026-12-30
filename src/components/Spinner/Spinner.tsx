@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/cn";
 
@@ -23,6 +23,13 @@ interface SpinnerProps
 
 const Spinner = React.forwardRef<HTMLDivElement, SpinnerProps>(
   ({ className, size, label = "Loading", ...props }, ref) => {
+    // Il testo entra quando la regione esiste già: inseriti insieme, NVDA e Orca non li annunciano (a Orca non bastano 100 ms).
+    const [ready, setReady] = useState(false);
+    useEffect(() => {
+      const timer = setTimeout(() => setReady(true), 300);
+      return () => clearTimeout(timer);
+    }, []);
+
     return (
       <div ref={ref} role="status" className={cn("inline-flex", className)} {...props}>
         <svg
@@ -46,7 +53,7 @@ const Spinner = React.forwardRef<HTMLDivElement, SpinnerProps>(
             d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
           />
         </svg>
-        <span className="sr-only">{label}</span>
+        <span className="sr-only">{ready && label}</span>
       </div>
     );
   },

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { axe } from "vitest-axe";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Menu, type MenuItem } from "./Menu";
 
@@ -76,10 +76,23 @@ describe("Menu", () => {
     const { user, trigger, onSelect } = setup();
     trigger.focus();
     await user.keyboard("{Enter}{Enter}");
+    await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
     expect(onSelect).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
   });
+
+  it.each(["{Escape}", "{Enter}"])(
+    "is already collapsed when %s returns the focus",
+    async (key) => {
+      const { user, trigger } = setup();
+      await user.click(trigger);
+      let expanded: string | null = null;
+      trigger.addEventListener("focus", () => (expanded = trigger.getAttribute("aria-expanded")));
+      await user.keyboard(key);
+      await waitFor(() => expect(trigger).toHaveFocus());
+      expect(expanded).toBe("false");
+    },
+  );
 
   it("closes with Escape and returns focus, even with every item disabled", async () => {
     const { user, trigger } = setup({
@@ -87,7 +100,7 @@ describe("Menu", () => {
     });
     trigger.focus();
     await user.keyboard("{ArrowDown}{ArrowDown}{Escape}");
-    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
     expect(trigger).toHaveFocus();
   });
 
@@ -98,6 +111,27 @@ describe("Menu", () => {
     await user.tab();
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Outside" })).toHaveFocus();
+  });
+
+  it("does not pull focus back when Tab follows Escape at once", async () => {
+    const { user, trigger } = setup();
+    trigger.focus();
+    await user.keyboard("{ArrowDown}{Escape}");
+    await user.tab();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    expect(screen.getByRole("button", { name: "Outside" })).toHaveFocus();
+  });
+
+  it("still runs the chosen action when Tab or unmount interrupts the closing", async () => {
+    const { user, trigger, onSelect, unmount } = setup();
+    trigger.focus();
+    await user.keyboard("{Enter}{Enter}");
+    await user.tab();
+    expect(onSelect).toHaveBeenCalledTimes(1);
+    trigger.focus();
+    await user.keyboard("{Enter}{Enter}");
+    unmount();
+    expect(onSelect).toHaveBeenCalledTimes(2);
   });
 
   it("closes on outside click without taking focus back", async () => {
@@ -137,7 +171,7 @@ describe("Menu", () => {
     await user.click(screen.getByRole("menu"));
     expect(item("Edit")).toHaveFocus();
     await user.keyboard("{Escape}");
-    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
   });
 });
 
